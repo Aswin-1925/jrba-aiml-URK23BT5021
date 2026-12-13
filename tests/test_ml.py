@@ -158,3 +158,10 @@ def test_precision_recall_zero_denominator():
 def test_f1_harmonic_mean():
     assert ml_utils.f1(1, 0.5) == 0.667
     assert ml_utils.f1(0, 0) == 0.0
+
+def test_tickets_main_without_text_shows_usage(capsys):
+    result = tickets.main([])
+    captured = capsys.readouterr()
+
+    assert result == 1
+    assert "Usage:" in captured.err
